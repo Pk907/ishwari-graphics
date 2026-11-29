@@ -5,7 +5,9 @@ import { SITE, waLink } from '../config'
 import { getLenis, lockScroll } from '../lib/motion'
 import { Magnetic, WhatsAppIcon } from './ui'
 import { openOrder } from './Order'
+import { API_URL } from '../lib/api'
 
+const ADMIN = `${API_URL}/admin/` // Django admin on Render, never /admin/ on Vercel
 const LINKS = [['services', 'सेवा'], ['work', 'आमचे काम'], ['reviews', 'रिव्ह्यू'], ['instagram', 'इन्स्टाग्राम'], ['contact', 'संपर्क']]
 
 export function Nav() {
@@ -34,6 +36,7 @@ export function Nav() {
       <nav className="nav" aria-label="मुख्य">
         <a href="#top" className="logo"><b>ईश्वरी</b>Graphics</a>
         <ul>{LINKS.filter(([id]) => id !== 'instagram').map(([id, t]) => <li key={id}><a href={`#${id}`}>{t}</a></li>)}</ul>
+        <a className="nav-admin" href={ADMIN}>Admin Login</a>
         <button className="nav-order" onClick={openOrder}>Order Now</button>
         <button className="menu-btn" aria-expanded={open} aria-controls="menu" aria-label={open ? 'मेनू बंद करा' : 'मेनू उघडा'} onClick={() => setOpen(!open)}>
           <span /><span />
@@ -43,6 +46,7 @@ export function Nav() {
         {LINKS.map(([id, t]) => <a key={id} href={`#${id}`} onClick={(e) => go(e, id)}>{t}</a>)}
         <button className="btn btn-main" onClick={() => { setOpen(false); openOrder() }}>Order Now</button>
         <a className="btn btn-main" href={waLink()} target="_blank" rel="noopener">WhatsApp वर बोला</a>
+        <a className="btn btn-ghost" href={ADMIN}>Admin Login</a>
       </div>
     </>
   )
