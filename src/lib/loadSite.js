@@ -1,6 +1,7 @@
 import { C, WORK, SERVICES, PRICES, REVIEWS, STATS, STEPS, INSTAGRAM } from '../data'
 import { SITE } from '../config'
 import { getSupabaseClient, PORTFOLIO_BUCKET, PORTFOLIO_TABLE } from './supabase'
+import { API_URL } from './api'
 
 const COLORS = [C.saf, C.mag, C.blue, C.green, C.maroon, '#0891b2']
 
@@ -12,7 +13,7 @@ const fill = (target, rows) => rows?.length && target.splice(0, target.length, .
 export async function loadSite() {
   let d
   try {
-    const r = await fetch('/api/site/', { signal: AbortSignal.timeout(3000) })
+    const r = await fetch(`${API_URL}/api/site/`, { signal: AbortSignal.timeout(3000) })
     if (r.ok) d = await r.json()
     else console.error(`Site content request failed (${r.status}).`)
   } catch (error) {

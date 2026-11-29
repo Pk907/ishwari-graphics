@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
+import { API_URL } from '../lib/api.js'
 import { getSupabaseClient } from '../lib/supabase.js'
 
 // Manager data lives in Django (/api/manager/), which checks the Supabase admin sign-in on every call.
 // Every write returns the full state, so the store just swaps it in; the views keep the same rows and actions as before.
 async function api(path, { method = 'GET', body } = {}) {
   const { data } = await getSupabaseClient().auth.getSession()
-  const r = await fetch(`/api/manager/${path}`, {
+  const r = await fetch(`${API_URL}/api/manager/${path}`, {
     method,
     headers: { Authorization: `Bearer ${data.session?.access_token || ''}`, ...(body && { 'Content-Type': 'application/json' }) },
     body: body && JSON.stringify(body),

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { API_URL } from '../lib/api.js'
 import { getSupabaseClient } from '../lib/supabase.js'
 import { useManager } from './store.js'
 import { useConfirm } from './ui.jsx'
@@ -96,7 +97,7 @@ export default function Manager() {
         </nav>
         <div className="mg-side-foot">
           {session && <><p>{session.user.email}</p><button className="mg-btn" onClick={() => supabase.auth.signOut()}>Sign out</button></>}
-          <a href="/admin/" className="mg-link">← Admin</a>
+          <a href={`${API_URL}/admin/`} className="mg-link">← Admin</a>
         </div>
       </aside>
       <main className="mg-main">
