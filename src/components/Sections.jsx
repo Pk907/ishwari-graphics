@@ -36,11 +36,13 @@ export function Nav() {
       <nav className="nav" aria-label="मुख्य">
         <a href="#top" className="logo"><b>ईश्वरी</b>Graphics</a>
         <ul>{LINKS.filter(([id]) => id !== 'instagram').map(([id, t]) => <li key={id}><a href={`#${id}`}>{t}</a></li>)}</ul>
-        <a className="nav-admin" href={ADMIN}>Admin Login</a>
-        <button className="nav-order" onClick={openOrder}>Order Now</button>
-        <button className="menu-btn" aria-expanded={open} aria-controls="menu" aria-label={open ? 'मेनू बंद करा' : 'मेनू उघडा'} onClick={() => setOpen(!open)}>
-          <span /><span />
-        </button>
+        <div className="nav-actions">
+          <a className="nav-admin" href={ADMIN}>Admin Login</a>
+          <button className="nav-order" onClick={openOrder}>Order Now</button>
+          <button className="menu-btn" aria-expanded={open} aria-controls="menu" aria-label={open ? 'मेनू बंद करा' : 'मेनू उघडा'} onClick={() => setOpen(!open)}>
+            <span /><span />
+          </button>
+        </div>
       </nav>
       <div id="menu" className={`menu${open ? ' open' : ''}`}>
         {LINKS.map(([id, t]) => <a key={id} href={`#${id}`} onClick={(e) => go(e, id)}>{t}</a>)}

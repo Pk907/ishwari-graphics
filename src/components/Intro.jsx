@@ -7,7 +7,7 @@ const markSeen = () => { try { sessionStorage.setItem('seenIntro', '1') } catch 
 // CMYK plates slide into register over "ईश्वरी", then the paper wipes up.
 // Calls onReveal when the hero should start animating; plays once per session.
 export default function Intro({ onReveal }) {
-  const [show] = useState(() => !reduced && !seen())
+  const [show] = useState(() => !seen())
   const [gone, setGone] = useState(false)
   const ref = useRef(null)
   const tl = useRef(null)
@@ -16,6 +16,16 @@ export default function Intro({ onReveal }) {
     if (!show) { onReveal(); return }
     lockScroll(true)
     const t = gsap.timeline({ paused: true, onComplete: () => { markSeen(); setGone(true) } })
+    tl.current = t
+    // wait for webfonts so the word doesn't reflow mid-animation (resolves after the steps below are queued)
+    document.fonts.ready.then(() => t.play())
+    if (reduced) {
+      // "reduce motion" is on (Windows: Animation effects off, common on desktops): no sliding plates, just the word, then a fade
+      gsap.set('.intro-word .k', { opacity: 1 })
+      gsap.set('.reg, .intro-word span:not(.k)', { opacity: 0 })
+      t.to(ref.current, { opacity: 0, duration: 0.5 }, 1).add(() => { lockScroll(false); onReveal() }, 1)
+      return
+    }
     t.from('.reg', { scale: 0, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'back.out' })
       .fromTo('.intro-word .c', { x: -60, y: -30 }, { x: 0, y: 0, duration: 1.2, ease: 'expo.inOut' }, 0.2)
       .fromTo('.intro-word .m', { x: 50, y: 40 }, { x: 0, y: 0, duration: 1.2, ease: 'expo.inOut' }, 0.25)
@@ -23,9 +33,6 @@ export default function Intro({ onReveal }) {
       .to('.intro-word .k', { opacity: 1, duration: 0.3 }, 1.35)
       .to(ref.current, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'expo.inOut' }, 1.9)
       .add(() => { lockScroll(false); onReveal() }, 2.2)
-    tl.current = t
-    // wait for webfonts so the word doesn't reflow mid-animation
-    document.fonts.ready.then(() => t.play())
   }, { scope: ref })
 
   if (!show || gone) return null

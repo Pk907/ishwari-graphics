@@ -63,9 +63,12 @@ body::after {
 
 /* ---------- nav ---------- */
 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--gutter); color: #fff; mix-blend-mode: difference }
+/* logo and actions share the spare width equally, so the links sit dead centre */
+.logo, .nav-actions { flex: 1 1 0 }
+.nav-actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px }
 .logo { font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: 1.4rem; line-height: 1 }
 .logo b { font-family: var(--deva); font-weight: 400; margin-right: 8px }
-.nav ul { display: flex; gap: 28px; list-style: none; font-size: 1rem; font-weight: 500 }
+.nav ul { display: flex; gap: 28px; list-style: none; font-family: var(--display); font-size: 1.05rem; font-weight: 600 }
 .nav ul a { position: relative }
 .nav ul a::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 1px; width: 0; background: currentColor; transition: width .3s }
 .nav ul a:hover::after { width: 100% }
@@ -214,10 +217,11 @@ body::after {
 
 /* ---------- order booking ---------- */
 /* "Order Now" nav card + modal */
-.nav-order { font: inherit; font-weight: 700; cursor: pointer; background: #fff; color: #000; border: 0; border-radius: 10px; padding: 10px 18px; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); margin-left: 28px }
+.nav-order, .nav-admin { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 10px; font-family: var(--display); font-weight: 700; font-size: 1rem; line-height: 1; letter-spacing: .01em; white-space: nowrap; transition: transform .2s, background .2s, color .2s }
+.nav-order { cursor: pointer; background: #fff; color: #000; border: 0; box-shadow: 0 4px 14px rgba(0, 0, 0, .25) }
 .nav-order:hover { transform: translateY(-1px) }
-.nav-admin { font-weight: 600; border: 1.5px solid currentColor; border-radius: 10px; padding: 8.5px 16px; margin-left: 28px }
-.nav-admin + .nav-order { margin-left: 12px }
+.nav-admin { border: 1.5px solid currentColor }
+.nav-admin:hover { background: #fff; color: #000 }
 .modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgba(20, 14, 10, .6); backdrop-filter: blur(4px) }
 .modal-card { position: relative; width: min(980px, 100%); max-height: 92vh; overflow-y: auto; background: var(--paper-2); border-radius: 12px; padding: 32px }
 .modal-card h2 { font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1.3 }
@@ -321,7 +325,6 @@ footer { padding: 28px var(--gutter); border-top: 1px solid var(--line); display
   .ig-tile:first-child { grid-area: span 1 / span 2 }
   .ig-cap { translate: 0 0 }
   .nav ul { display: none }
-  .nav-order { margin-left: auto; margin-right: 12px }
   .nav-admin { display: none }
   .hero { grid-template-columns: 1fr; padding-top: 96px }
   .stack { height: 96vw; order: -1 }

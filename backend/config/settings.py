@@ -44,7 +44,8 @@ render_hostname = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
 if render_hostname and render_hostname not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(render_hostname)
 
-PUBLIC_SITE_URL = os.environ.get('PUBLIC_SITE_URL', 'http://localhost:5173').rstrip('/')
+# the React site; without the env var production falls back to the Vercel deployment, not localhost
+PUBLIC_SITE_URL = os.environ.get('PUBLIC_SITE_URL', 'http://localhost:5173' if DEBUG else 'https://ishwari-graphics.vercel.app').rstrip('/')
 
 # CSRF trusted origins for Admin and form submissions
 csrf_trusted_raw = os.environ.get('CSRF_TRUSTED_ORIGINS', '')

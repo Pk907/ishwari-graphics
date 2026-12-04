@@ -8,11 +8,15 @@ from django.urls import path
 from site_api import views
 
 admin.site.site_header = admin.site.site_title = 'Ishwari Graphics'
+# Django's "View site" link defaults to '/', which is this API server, not the website
+admin.site.site_url = f'{settings.PUBLIC_SITE_URL}/'
 
 # shortcut: static() only serves media when DEBUG; in production serve /media/ from nginx or a CDN
 urlpatterns = [
     # browsers ask for /favicon.ico; WhiteNoise serves the hashed copy. 302, not 301, so a changed icon's new hash is picked up
     path('favicon.ico', lambda request: redirect(static_url('favicon.ico'))),
+    # the backend has no home page; send visitors of the bare Render address to the website
+    path('', lambda request: redirect(admin.site.site_url)),
     path('admin/', admin.site.urls),
     path('api/site/', views.site_data),
     path('api/manager/', views.manager_state),
