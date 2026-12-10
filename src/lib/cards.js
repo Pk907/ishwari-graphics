@@ -24,6 +24,8 @@ export function closeCatalog() {
 const WEBSITES = [
   ['WS-01', 'प्रतीक ❤ धनश्री', 799, 'https://pratik-dhanashri.netlify.app/', 'pratik-dhanashri'],
   ['WS-02', 'शुभ आरंभ', 999, 'https://beamish-sprinkles-7ff6a9.netlify.app/', 'shubh-aarambh'],
+  ['WS-03', 'आरव ❤ काव्या · हिमालयन विंटर', 1499, 'https://adorable-bavarois-59dae5.netlify.app/', 'aarav-kavya'],
+  ['WS-04', 'अजित ❤ नंदिनी', 799, 'https://ajit-nandini-wedding.netlify.app/', 'ajit-nandini'],
 ].map(([code, title, price, link, img]) => {
   const image = `/wedding-websites/${img}.webp`
   return { id: code, kind: 'website', code, title, tag: '', price, minQty: 1, link, image, thumb: image, width: 488, height: 650 }
