@@ -20,8 +20,18 @@ export function closeCatalog() {
   if (pushed) { pushed = false; history.back() } else history.replaceState(null, '', location.pathname + location.search)
 }
 
+// shortcut: wedding websites are hardcoded (previews in public/wedding-websites/); add new ones here, or in the admin once uploads work
+const WEBSITES = [
+  ['WS-01', 'प्रतीक ❤ धनश्री', 799, 'https://pratik-dhanashri.netlify.app/', 'pratik-dhanashri'],
+  ['WS-02', 'शुभ आरंभ', 999, 'https://beamish-sprinkles-7ff6a9.netlify.app/', 'shubh-aarambh'],
+].map(([code, title, price, link, img]) => {
+  const image = `/wedding-websites/${img}.webp`
+  return { id: code, kind: 'website', code, title, tag: '', price, minQty: 1, link, image, thumb: image, width: 488, height: 650 }
+})
+
 let request // one request per page load, shared by the home section and the catalogue; retried after a failure
 export const loadCards = () => (request ||= fetch(`${API_URL}/api/cards/`)
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
-  .then((d) => d.cards)
-  .catch((e) => { request = null; throw e }))
+  .then((d) => [...d.cards, ...WEBSITES])
+  // the hardcoded websites still show when the backend is down or asleep
+  .catch(() => { request = null; return WEBSITES }))
