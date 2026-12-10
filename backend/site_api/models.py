@@ -1,6 +1,11 @@
+from io import BytesIO
+from pathlib import Path
+
 from django.core.exceptions import ValidationError
+from django.core.files.base import ContentFile
 from django.db import models
 from django.utils import timezone
+from PIL import Image, ImageOps
 
 
 class Ordered(models.Model):
@@ -52,6 +57,48 @@ class Poster(Ordered):
 
     def __str__(self):
         return self.title
+
+
+def thumbnail(image, size=(600, 900)):
+    """Small WebP copy of an uploaded image for grids; the original is kept untouched."""
+    with Image.open(image) as im:
+        im = ImageOps.exif_transpose(im).convert('RGB')
+        im.thumbnail(size)
+        buf = BytesIO()
+        im.save(buf, 'WEBP', quality=80)
+    image.seek(0)  # the original still has to be saved from the start
+    return ContentFile(buf.getvalue(), name=f'{Path(image.name).stem}.webp')
+
+
+class WeddingCard(Ordered):
+    """A design in the public wedding catalogue (/#/cards): cards, biodata or invite websites, ordered on WhatsApp."""
+    KINDS = [('card', 'Wedding card'), ('biodata', 'Biodata'), ('website', 'Wedding website')]
+    kind = models.CharField(max_length=10, choices=KINDS, default='card')
+    code = models.CharField(max_length=30, unique=True, help_text='Design number customers quote, e.g. WC-101')
+    title = models.CharField(max_length=120, blank=True)
+    tag = models.CharField(max_length=80, blank=True, help_text='Size / paper / finish, e.g. "5×7 इंच · फॉइल"')
+    image = models.ImageField(upload_to='cards/', width_field='width', height_field='height',
+                              help_text='For a website, a screenshot of it')
+    link = models.URLField(blank=True, help_text='Wedding website: address of the full demo site')
+    width = models.PositiveIntegerField(editable=False, null=True)
+    height = models.PositiveIntegerField(editable=False, null=True)
+    # catalogue grid image, remade whenever the design image changes
+    thumb = models.ImageField(upload_to='cards/thumbs/', editable=False, blank=True)
+    price = models.DecimalField(max_digits=8, decimal_places=2, help_text='Price in ₹ per card / biodata copy / website')
+    min_qty = models.PositiveIntegerField(default=100, help_text='Smallest order (use 1 for biodata designs and websites)')
+    published = models.BooleanField(default=True)
+
+    class Meta(Ordered.Meta):
+        verbose_name = verbose_name_plural = 'wedding catalogue'
+
+    def save(self, *args, **kwargs):
+        stored = WeddingCard.objects.filter(pk=self.pk).values_list('image', flat=True).first() if self.pk else None
+        if self.image and (not self.thumb or self.image.name != stored):
+            self.thumb = thumbnail(self.image)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.code
 
 
 class Service(Ordered):

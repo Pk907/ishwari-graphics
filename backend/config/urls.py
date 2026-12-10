@@ -19,6 +19,7 @@ urlpatterns = [
     path('', lambda request: redirect(admin.site.site_url)),
     path('admin/', admin.site.urls),
     path('api/site/', views.site_data),
+    path('api/cards/', views.wedding_cards),
     path('api/manager/', views.manager_state),
     path('api/manager/orders/<str:id>/paid/', views.mark_paid),
     path('api/manager/orders/<str:id>/receipt/', views.order_receipt),

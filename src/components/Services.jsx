@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
 import { gsap, useGSAP } from '../lib/motion'
 import { SERVICES, WORK } from '../data'
-import { Poster, SecHead } from './ui'
+import { Arrow, Poster, SecHead } from './ui'
+import { openCatalog } from '../lib/cards'
 
 const SIZES = [['10×3 फूट', '3/1', '85%'], ['8×4 फूट', '2/1', '75%'], ['स्टँडी', '1/1.4', '45%']]
 
@@ -78,6 +79,7 @@ export default function Services() {
                 <h3>{s.title[0]}<br />{s.title[1]}</h3>
                 <span className="en">{s.en}</span>
                 <ul>{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
+                {s.id === 'card' && <button className="btn btn-main s-cta" onClick={openCatalog}>डिझाइन आणि दर पहा <Arrow /></button>}
               </div>
               {Demo && <Demo />}
             </article>

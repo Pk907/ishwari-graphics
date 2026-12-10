@@ -159,6 +159,7 @@ body::after {
 .s-panel ul { list-style: none; margin-top: 18px; color: var(--text-2); font-size: 1rem }
 .s-panel li { padding: 7px 0; border-bottom: 1px solid var(--line) }
 .s-panel li::before { content: "→ "; color: var(--c) }
+.s-cta { position: absolute; top: 16px; right: 16px; z-index: 1; padding: 12px 20px; font-size: .95rem; min-height: 44px }
 .demo { position: relative; border-radius: 6px; background: var(--paper-2); display: grid; place-items: center; overflow: hidden }
 .d-banner .flex { width: var(--w, 80%); aspect-ratio: var(--ar, 3/1); background: var(--saffron); color: var(--ink); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-stretch: 75%; font-size: clamp(1.3rem, 3vw, 2.4rem); transition: all .5s cubic-bezier(.7, 0, .2, 1) }
 .d-banner .sizes { position: absolute; bottom: 14px; display: flex; gap: 6px }
@@ -304,6 +305,87 @@ footer { padding: 28px var(--gutter); border-top: 1px solid var(--line); display
 .cur-ring.view span { opacity: 1 }
 @media (pointer: fine) { body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none } }
 
+/* ---------- wedding section (home) ---------- */
+.wed { padding: 120px 0 }
+.wed-row { padding: 0 var(--gutter); margin-top: 48px }
+.wed-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--line) }
+.wed-head h3 { font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.1 }
+.wed-head sup { font-size: .45em; color: var(--magenta); margin-left: 6px }
+.wed-strip { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px }
+.wed-strip li { display: grid; align-content: start; gap: 2px; line-height: 1.4 }
+.wed-strip .cat-img { margin-bottom: 10px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line) }
+.wed-strip b { font-family: var(--display); font-size: 1.1rem }
+.wed-strip span:not(.cat-price) { color: var(--text-2) }
+.wed-empty { color: var(--mute) }
+.wed-empty a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 900px) { .wed-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px } }
+
+/* ---------- wedding catalogue (/#/cards/<kind>) ---------- */
+.cat { position: fixed; inset: 0; z-index: 150; background: var(--paper); overflow-y: auto; overscroll-behavior: contain }
+.cat-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px var(--gutter); background: var(--paper); border-bottom: 1px solid var(--line) }
+.cat-head > :first-child { margin-right: auto }
+.cat-head h2 { font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2 }
+.cat-head sup { font-size: .5em; color: var(--mute); margin-left: 6px }
+.cat-search { width: min(320px, 40vw); font: inherit; font-size: 1rem; padding: 10px 18px; min-height: 44px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink) }
+.cat-search:focus-visible { outline: none; border-color: var(--magenta) }
+.cat-back { font-weight: 700; min-height: 44px }
+.cat-x, .cat-rm { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; transition: background .2s, color .2s }
+.cat-x:hover, .cat-rm:hover { background: var(--ink); color: var(--paper) }
+.cat-x svg, .cat-rm svg { width: 18px; height: 18px }
+.cat-tabs { padding-top: 16px; margin-bottom: 0 }
+.cat-live { justify-self: start; margin-top: 4px; font-weight: 700; color: var(--magenta); text-decoration: underline; text-underline-offset: 3px }
+.cat-zoom .cat-live { color: #fff; border-color: #fff; text-decoration: none; margin: 0 }
+.cat-body { padding: 24px var(--gutter) 48px }
+.cat-msg { display: grid; justify-items: center; gap: 16px; padding: 72px 0; text-align: center; color: var(--mute) }
+.cat-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px }
+.cat-grid li { display: grid; grid-template-rows: auto 1fr auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; transition: border-color .2s, box-shadow .2s }
+.cat-grid li.on { border-color: var(--magenta); box-shadow: 0 0 0 2px var(--magenta) }
+.cat-img { display: block; width: 100%; background: var(--paper-2); cursor: zoom-in }
+/* whole design visible (contain), every tile the same shape */
+.cat-img img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain }
+.cat-info { display: grid; gap: 2px; padding: 12px 14px 0; font-size: .95rem; line-height: 1.4 }
+.cat-info b { font-family: var(--display); font-size: 1.1rem }
+.cat-info small { color: var(--mute) }
+.cat-price { margin-top: 4px; font-weight: 700 }
+.cat-price small { font-weight: 400 }
+.cat-pick { margin: 12px 14px 14px; min-height: 44px; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 700; transition: background .2s, color .2s }
+.cat-pick:hover, .cat-pick[aria-pressed=true] { background: var(--ink); color: var(--paper) }
+.cat-bar { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 14px var(--gutter); background: var(--ink); color: var(--paper) }
+.cat-bar .btn-main, .cat-zoom .btn-main { background: var(--paper); color: var(--ink) }
+.cat-bar .btn-main:hover, .cat-zoom .btn-main:hover { background: var(--magenta); color: #fff }
+.cat-checkout { width: min(760px, 100%); margin: 0 auto; padding: 24px var(--gutter) 64px }
+.cat-h { font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1.2 }
+.cat-lines { list-style: none; display: grid; gap: 12px }
+.cat-lines li { display: grid; grid-template-columns: 64px 1fr 110px auto 44px; gap: 14px; align-items: center; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px }
+.cat-lines img { width: 64px; height: 80px; object-fit: contain; background: var(--paper-2); border-radius: 4px }
+.cat-lines div { display: grid; line-height: 1.35; color: var(--ink) }
+/* inputs default to ~20 characters wide, which pushes the row past a phone screen */
+.cat-lines div, .cat-lines label { min-width: 0 }
+.cat-lines input { width: 100% }
+.cat-lines small { color: var(--mute) }
+.cat-sub { white-space: nowrap; text-align: right }
+.cat-total { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 12px; font-size: 1.1rem }
+.cat-total b { font-family: var(--display); font-size: 1.5rem }
+.cat-note { font-size: .85rem; color: var(--mute) }
+.cat-checkout .btn { justify-self: start }
+.btn:disabled { opacity: .5; cursor: not-allowed }
+.cat-zoom { position: fixed; inset: 0; z-index: 3; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 16px; background: rgba(20, 14, 10, .9) }
+.cat-zoom img { width: 100%; height: 100%; object-fit: contain }
+.cat-zoom-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; padding-top: 12px; color: #fff }
+.cat-zoom .cat-x { border-color: rgba(255, 255, 255, .4) }
+@media (max-width: 600px) {
+  .cat-head { flex-wrap: wrap }
+  .cat-search { order: 3; width: 100% }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 12px }
+  .cat-info { padding: 10px 10px 0; font-size: .9rem }
+  .cat-pick { margin: 10px }
+  .cat-lines li { grid-template-columns: 56px 1fr auto; gap: 8px 12px }
+  .cat-lines img { grid-row: span 2; width: 56px; height: 70px }
+  .cat-rm { grid-area: 1 / 3 }
+  .cat-lines label { grid-column: 2 }
+  .cat-sub { grid-column: 3 }
+}
+
 /* ---------- mobile menu ---------- */
 .menu-btn, .menu { display: none }
 @media (max-width: 900px) {
@@ -331,6 +413,8 @@ footer { padding: 28px var(--gutter); border-top: 1px solid var(--line); display
   .badge { display: none }
   .s-track { flex-direction: column; width: auto }
   .s-panel { width: 100%; height: auto; grid-template-columns: 1fr; padding: 24px }
+  /* panels grow to fit on small screens, so the button can sit under the list */
+  .s-cta { position: static; margin-top: 18px }
   .demo { aspect-ratio: 4/3 }
   .lb { grid-template-columns: 1fr; align-content: start; overflow: auto; padding-top: 80px }
   .lb-art { min-height: auto }

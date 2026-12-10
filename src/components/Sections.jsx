@@ -8,7 +8,7 @@ import { openOrder } from './Order'
 import { API_URL } from '../lib/api'
 
 const ADMIN = `${API_URL}/admin/` // Django admin on Render, never /admin/ on Vercel
-const LINKS = [['services', 'सेवा'], ['work', 'आमचे काम'], ['reviews', 'रिव्ह्यू'], ['instagram', 'इन्स्टाग्राम'], ['contact', 'संपर्क']]
+const LINKS = [['services', 'सेवा'], ['work', 'आमचे काम'], ['wedding', 'लग्न विशेष'], ['reviews', 'रिव्ह्यू'], ['instagram', 'इन्स्टाग्राम'], ['contact', 'संपर्क']]
 
 export function Nav() {
   const [open, setOpen] = useState(false)
@@ -35,7 +35,9 @@ export function Nav() {
     <>
       <nav className="nav" aria-label="मुख्य">
         <a href="#top" className="logo"><b>ईश्वरी</b>Graphics</a>
-        <ul>{LINKS.filter(([id]) => id !== 'instagram').map(([id, t]) => <li key={id}><a href={`#${id}`}>{t}</a></li>)}</ul>
+        <ul>
+          {LINKS.filter(([id]) => id !== 'instagram').map(([id, t]) => <li key={id}><a href={`#${id}`}>{t}</a></li>)}
+        </ul>
         <div className="nav-actions">
           <a className="nav-admin" href={ADMIN}>Admin Login</a>
           <button className="nav-order" onClick={openOrder}>Order Now</button>

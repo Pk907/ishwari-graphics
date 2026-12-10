@@ -11,7 +11,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 
 from .auth import admin_required
 from .models import (Customer, InstagramPost, Order, Poster, Price, Receipt, Review, Service, SiteSettings, Stat, Step,
-                     Transaction, Vendor)
+                     Transaction, Vendor, WeddingCard)
 from .receipts import render_receipt
 
 
@@ -43,6 +43,17 @@ def site_data(request):
         ],
         'stats': [{'value': x.value, 'suffix': x.suffix, 'label': x.label} for x in Stat.objects.all()],
     })
+
+
+@require_GET
+def wedding_cards(request):
+    """Published wedding catalogue items (cards, biodata, websites); kept out of /api/site/ so that stays small."""
+    url = lambda f: request.build_absolute_uri(f.url)
+    return JsonResponse({'cards': [
+        {'id': c.id, 'kind': c.kind, 'link': c.link, 'code': c.code, 'title': c.title, 'tag': c.tag, 'price': float(c.price), 'minQty': c.min_qty,
+         'image': url(c.image), 'thumb': url(c.thumb or c.image), 'width': c.width, 'height': c.height}
+        for c in WeddingCard.objects.filter(published=True)
+    ]})
 
 
 # ---- Business Manager API (admin only). Rows use the Manager's JSON shape and display ids (ORD-1001, C-01, T-0001). ----

@@ -174,3 +174,46 @@ class ReceiptAdminTests(TestCase):
         self.assertEqual(self.client.get(f'/admin/site_api/receipt/{r.pk}/delete/').status_code, 403)
         self.client.post('/admin/site_api/receipt/', {'action': 'delete_selected', '_selected_action': [r.pk], 'post': 'yes'})
         self.assertTrue(Receipt.objects.filter(pk=r.pk).exists())
+
+
+def jpeg(name, size=(1200, 1600)):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    b = io.BytesIO()
+    Image.new('RGB', size, 'maroon').save(b, 'JPEG')
+    return SimpleUploadedFile(name, b.getvalue(), content_type='image/jpeg')
+
+
+class WeddingCardTests(TestCase):
+    def setUp(self):
+        from django.conf import settings
+        self.enterContext(self.settings(
+            MEDIA_ROOT=self.enterContext(__import__('tempfile').TemporaryDirectory()),
+            STORAGES={**settings.STORAGES,
+                      'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+                      'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'}}))
+
+    def test_catalogue_lists_published_cards_with_thumbnails(self):
+        from .models import WeddingCard
+        WeddingCard.objects.create(code='WC-1', image=jpeg('a.jpg'), price='12.50', min_qty=200)
+        WeddingCard.objects.create(code='W-1', kind='website', link='https://demo.example/', image=jpeg('w.jpg'), price=4999, min_qty=1, order=1)
+        WeddingCard.objects.create(code='WC-2', image=jpeg('b.jpg'), price=9, published=False)
+        cards = self.client.get('/api/cards/').json()['cards']
+        self.assertEqual([(c['code'], c['kind'], c['price'], c['minQty']) for c in cards],
+                         [('WC-1', 'card', 12.5, 200), ('W-1', 'website', 4999.0, 1)])
+        self.assertEqual(cards[1]['link'], 'https://demo.example/')
+        self.assertTrue(cards[0]['thumb'].endswith('.webp'))
+        thumb = WeddingCard.objects.get(code='WC-1').thumb
+        with thumb.open(), Image.open(thumb) as t:
+            self.assertLessEqual(max(t.size), 900)
+
+    def test_bulk_upload_uses_file_names_as_codes(self):
+        from django.contrib.auth.models import User
+        from .models import WeddingCard
+        WeddingCard.objects.create(code='rose', image=jpeg('rose.jpg'), price=5)
+        self.client.force_login(User.objects.create_superuser('admin', 'a@example.com', 'pw'))
+        r = self.client.post('/admin/site_api/weddingcard/bulk/', {
+            'kind': 'biodata', 'images': [jpeg('rose.jpg'), jpeg('lotus.png')], 'price': '8', 'min_qty': 150, 'tag': '5×7'})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(sorted(WeddingCard.objects.values_list('code', flat=True)), ['lotus', 'rose', 'rose-2'])
+        self.assertEqual(WeddingCard.objects.get(code='lotus').min_qty, 150)
+        self.assertEqual(WeddingCard.objects.get(code='lotus').kind, 'biodata')
