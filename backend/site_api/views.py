@@ -23,6 +23,7 @@ def site_data(request):
             'whatsapp': s.whatsapp, 'phoneDisplay': s.phone_display, 'address': s.address,
             'hours': s.hours, 'rating': s.rating, 'reviewCount': s.review_count,
             'mapsUrl': s.maps_url, 'instagram': s.instagram, 'priceNote': s.price_note,
+            'websiteWhatsapp': s.website_whatsapp,
         } if s else None,
         'posters': [
             {'id': p.id, 'title': p.title, 'category': p.category, 'tag': p.tag,

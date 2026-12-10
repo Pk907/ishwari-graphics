@@ -19,6 +19,9 @@ class Ordered(models.Model):
 class SiteSettings(models.Model):
     """Single row: business details shown across the site."""
     whatsapp = models.CharField(max_length=15, help_text='Country code + number, digits only, e.g. 919876543210')
+    website_whatsapp = models.CharField(
+        max_length=15, blank=True,
+        help_text='Number for wedding-website enquiries, digits only, e.g. 917020060974. Empty: the main number')
     phone_display = models.CharField(max_length=30)
     address = models.CharField(max_length=255, blank=True)
     hours = models.CharField(max_length=120, blank=True)

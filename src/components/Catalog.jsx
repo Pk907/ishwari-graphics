@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { waLink } from '../config'
-import { HASH, KINDS, closeCatalog, kindOf, loadCards, rs } from '../lib/cards'
+import { HASH, KINDS, closeCatalog, enquire, kindOf, loadCards, rs } from '../lib/cards'
 import { lockScroll } from '../lib/motion'
 import { Arrow, Close } from './ui'
 
@@ -148,9 +148,13 @@ export default function Catalog() {
                             <span className="cat-price">{rs(c.price)} <small>/ {kindOf(c.kind)[2]}{c.minQty > 1 && ` · किमान ${c.minQty}`}</small></span>
                             {c.link && <a className="cat-live" href={c.link} target="_blank" rel="noopener">वेबसाइट पहा ↗</a>}
                           </div>
-                          <button className="cat-pick" aria-pressed={c.id in picked} onClick={() => toggle(c)}>
-                            {c.id in picked ? '✓ निवडले' : 'निवडा'}
-                          </button>
+                          {c.kind === 'website'
+                            ? <button className="cat-pick" onClick={() => enquire(c)}>WhatsApp वर चौकशी करा</button>
+                            : (
+                              <button className="cat-pick" aria-pressed={c.id in picked} onClick={() => toggle(c)}>
+                                {c.id in picked ? '✓ निवडले' : 'निवडा'}
+                              </button>
+                            )}
                         </li>
                       ))}
                     </ul>
@@ -171,7 +175,9 @@ export default function Catalog() {
           <div className="cat-zoom-bar">
             <span><b>{zoom.code}</b> · {rs(zoom.price)} / {kindOf(zoom.kind)[2]}</span>
             {zoom.link && <a className="btn btn-ghost cat-live" href={zoom.link} target="_blank" rel="noopener">वेबसाइट पहा ↗</a>}
-            <button className="btn btn-main" aria-pressed={zoom.id in picked} onClick={() => toggle(zoom)}>{zoom.id in picked ? '✓ निवडले' : 'निवडा'}</button>
+            {zoom.kind === 'website'
+              ? <button className="btn btn-main" onClick={() => enquire(zoom)}>चौकशी करा</button>
+              : <button className="btn btn-main" aria-pressed={zoom.id in picked} onClick={() => toggle(zoom)}>{zoom.id in picked ? '✓ निवडले' : 'निवडा'}</button>}
             <button className="cat-x" onClick={() => setZoom(null)} aria-label="बंद करा"><Close /></button>
           </div>
         </div>

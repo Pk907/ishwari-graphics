@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { waLink } from '../config'
-import { KINDS, loadCards, openCatalog, rs } from '../lib/cards'
+import { KINDS, enquire, loadCards, openCatalog, rs } from '../lib/cards'
 import { Arrow, SecHead } from './ui'
 
 // Home-page preview of the wedding catalogue: a few items of each kind; "सर्व पहा" opens the full catalogue on that kind.
@@ -34,6 +34,7 @@ export default function Wedding() {
                     <b>{c.code}</b>{c.title && <span>{c.title}</span>}
                     <span className="cat-price">{rs(c.price)} <small>/ {unit}</small></span>
                     {c.link && <a className="cat-live" href={c.link} target="_blank" rel="noopener">वेबसाइट पहा ↗</a>}
+                    {kind === 'website' && <button className="btn btn-ghost wed-ask" onClick={() => enquire(c)}>WhatsApp वर चौकशी करा</button>}
                   </li>
                 ))}
               </ul>

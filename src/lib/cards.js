@@ -1,3 +1,4 @@
+import { SITE, waLink } from '../config'
 import { API_URL } from './api'
 
 // Wedding catalogue: cards, biodata and invite websites, shown on the home page and at /#/cards/<kind>.
@@ -5,6 +6,11 @@ import { API_URL } from './api'
 export const KINDS = [['card', 'लग्नपत्रिका', 'कार्ड'], ['biodata', 'बायोडाटा', 'प्रत'], ['website', 'वेडिंग वेबसाइट', 'वेबसाइट']]
 export const kindOf = (id) => KINDS.find(([k]) => k === id) || KINDS[0]
 export const rs = (n) => `₹${n.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`
+
+// websites aren't added to the cart: customers enquire about one, on the website number
+export const enquire = (c) => window.open(waLink(
+  `नमस्कार, मला "${c.title || c.code}" सारखी लग्नाची वेबसाइट हवी आहे (${rs(c.price)}). माहिती द्याल का?\n${c.link}`,
+  SITE.websiteWhatsapp || SITE.whatsapp), '_blank', 'noopener')
 
 // Opened with buttons, not <a href="#/cards">: Lenis treats '#…' links as scroll targets and "#/cards" isn't a valid selector.
 export const HASH = '#/cards'
