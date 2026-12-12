@@ -7,10 +7,10 @@ export const KINDS = [['card', 'लग्नपत्रिका', 'कार�
 export const kindOf = (id) => KINDS.find(([k]) => k === id) || KINDS[0]
 export const rs = (n) => `₹${n.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`
 
-// websites aren't added to the cart: customers enquire about one, on the website number
+// WhatsApp enquiry about one design: websites go to the website number, cards and biodata to the main number
 export const enquire = (c) => window.open(waLink(
-  `नमस्कार, मला "${c.title || c.code}" सारखी लग्नाची वेबसाइट हवी आहे (${rs(c.price)}). माहिती द्याल का?\n${c.link}`,
-  SITE.websiteWhatsapp || SITE.whatsapp), '_blank', 'noopener')
+  `नमस्कार, मला ${kindOf(c.kind)[1]} ${c.code}${c.title ? ` (${c.title})` : ''} हवी आहे (${rs(c.price)}). माहिती द्याल का?\n${c.link || new URL(c.image, location.href).href}`,
+  c.kind === 'website' ? SITE.websiteWhatsapp || SITE.whatsapp : SITE.whatsapp), '_blank', 'noopener')
 
 // Opened with buttons, not <a href="#/cards">: Lenis treats '#…' links as scroll targets and "#/cards" isn't a valid selector.
 export const HASH = '#/cards'
@@ -33,8 +33,12 @@ const WEBSITES = [
   return { id: code, kind: 'website', code, title, tag: '', price, minQty: 1, link, image, thumb: image, width: 488, height: 650 }
 })
 
-// Hardcoded wedding card designs, ₹200 each: [code, title, width, height] of public/wedding-cards/<code>.webp (grid uses <code>-sm.webp)
-const CARDS = [
+// Hardcoded designs, ₹200 each: [code, title, width, height] of public/<dir>/<code>.webp (grid uses <code>-sm.webp)
+const designs = (kind, dir, rows) => rows.map(([code, title, width, height]) => ({
+  id: code, kind, code, title, tag: '', price: 200, minQty: 1, link: '',
+  image: `/${dir}/${code}.webp`, thumb: `/${dir}/${code}-sm.webp`, width, height,
+}))
+const CARDS = designs('card', 'wedding-cards', [
   ['WC-01', 'जांभळा मोर', 1200, 1500],
   ['WC-02', 'सस्नेह निमंत्रण · पांढरा', 1200, 1305],
   ['WC-03', 'फोटोसह · निळे आकाश', 1071, 1500],
@@ -46,11 +50,12 @@ const CARDS = [
   ['WC-09', 'मोर व फुलं', 1200, 1500],
   ['WC-10', 'फोटोसह · पारंपरिक', 1200, 1500],
   ['WC-11', 'शाही स्क्रोल', 1200, 1500],
-].map(([code, title, width, height]) => ({
-  id: code, kind: 'card', code, title, tag: '', price: 200, minQty: 1, link: '',
-  image: `/wedding-cards/${code}.webp`, thumb: `/wedding-cards/${code}-sm.webp`, width, height,
-}))
-const HARDCODED = [...CARDS, ...WEBSITES]
+])
+// sample biodata; the family's phone numbers are blurred in the image
+const BIODATA = designs('biodata', 'wedding-biodata', [
+  ['BD-01', 'परिचय पत्र · फुलांची किनार', 1131, 1600],
+])
+const HARDCODED = [...CARDS, ...BIODATA, ...WEBSITES]
 
 let request // one request per page load, shared by the home section and the catalogue; retried after a failure
 export const loadCards = () => (request ||= fetch(`${API_URL}/api/cards/`, { signal: AbortSignal.timeout(5000) })

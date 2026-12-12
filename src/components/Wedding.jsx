@@ -34,7 +34,7 @@ export default function Wedding() {
                     <b>{c.code}</b>{c.title && <span>{c.title}</span>}
                     <span className="cat-price">{rs(c.price)} <small>/ {unit}</small></span>
                     {c.link && <a className="cat-live" href={c.link} target="_blank" rel="noopener">वेबसाइट पहा ↗</a>}
-                    {kind === 'website' && <button className="btn btn-ghost wed-ask" onClick={() => enquire(c)}>WhatsApp वर चौकशी करा</button>}
+                    <button className="btn btn-ghost wed-ask" onClick={() => enquire(c)}>WhatsApp वर चौकशी करा</button>
                   </li>
                 ))}
               </ul>
