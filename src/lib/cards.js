@@ -20,7 +20,7 @@ export function closeCatalog() {
   if (pushed) { pushed = false; history.back() } else history.replaceState(null, '', location.pathname + location.search)
 }
 
-// shortcut: wedding websites are hardcoded (previews in public/wedding-websites/); add new ones here, or in the admin once uploads work
+// shortcut: wedding websites and cards are hardcoded (images in public/); add new ones here, or in the admin once uploads work
 const WEBSITES = [
   ['WS-01', 'प्रतीक ❤ धनश्री', 799, 'https://pratik-dhanashri.netlify.app/', 'pratik-dhanashri'],
   ['WS-02', 'शुभ आरंभ', 999, 'https://beamish-sprinkles-7ff6a9.netlify.app/', 'shubh-aarambh'],
@@ -33,9 +33,28 @@ const WEBSITES = [
   return { id: code, kind: 'website', code, title, tag: '', price, minQty: 1, link, image, thumb: image, width: 488, height: 650 }
 })
 
+// Hardcoded wedding card designs, ₹200 each: [code, title, width, height] of public/wedding-cards/<code>.webp (grid uses <code>-sm.webp)
+const CARDS = [
+  ['WC-01', 'जांभळा मोर', 1200, 1500],
+  ['WC-02', 'सस्नेह निमंत्रण · पांढरा', 1200, 1305],
+  ['WC-03', 'फोटोसह · निळे आकाश', 1071, 1500],
+  ['WC-04', 'फोटोसह · क्लासिक', 1200, 1200],
+  ['WC-05', 'सोनेरी फ्रेम · तपकिरी', 1200, 947],
+  ['WC-06', 'लाल-सोनेरी शाही', 1200, 1500],
+  ['WC-07', 'गुलाबी फुलं', 1200, 1500],
+  ['WC-08', 'स्क्रोल · साक्षगंध', 1200, 1361],
+  ['WC-09', 'मोर व फुलं', 1200, 1500],
+  ['WC-10', 'फोटोसह · पारंपरिक', 1200, 1500],
+  ['WC-11', 'शाही स्क्रोल', 1200, 1500],
+].map(([code, title, width, height]) => ({
+  id: code, kind: 'card', code, title, tag: '', price: 200, minQty: 1, link: '',
+  image: `/wedding-cards/${code}.webp`, thumb: `/wedding-cards/${code}-sm.webp`, width, height,
+}))
+const HARDCODED = [...CARDS, ...WEBSITES]
+
 let request // one request per page load, shared by the home section and the catalogue; retried after a failure
 export const loadCards = () => (request ||= fetch(`${API_URL}/api/cards/`, { signal: AbortSignal.timeout(5000) })
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
-  .then((d) => [...d.cards, ...WEBSITES])
-  // the hardcoded websites still show when the backend is down or asleep
-  .catch(() => { request = null; return WEBSITES }))
+  .then((d) => [...d.cards, ...HARDCODED])
+  // the hardcoded cards and websites still show when the backend is down or asleep
+  .catch(() => { request = null; return HARDCODED }))
