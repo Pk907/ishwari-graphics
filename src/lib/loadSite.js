@@ -30,7 +30,8 @@ export async function loadSite() {
 
 async function fetchSite() {
   try {
-    const r = await fetch(`${API_URL}/api/site/`, { signal: AbortSignal.timeout(3000) })
+    // short: the real business details are already in config.js, so a sleeping backend only costs 1.5s
+    const r = await fetch(`${API_URL}/api/site/`, { signal: AbortSignal.timeout(1500) })
     if (r.ok) return await r.json()
     console.error(`Site content request failed (${r.status}).`)
   } catch (error) {
@@ -49,7 +50,7 @@ async function fetchPortfolio() {
       .eq('is_visible', true)
       .order('display_order', { ascending: true })
       .order('created_at', { ascending: true })
-      .abortSignal(AbortSignal.timeout(3000))
+      .abortSignal(AbortSignal.timeout(2500)) // usually answers in ~1s
 
     if (error) throw error
 

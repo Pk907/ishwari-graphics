@@ -3,10 +3,10 @@
 export const SITE = {
   nameMr: 'ईश्वरी ग्राफिक्स',
   nameEn: 'Ishwari Graphics And Advertising',
-  whatsapp: '910000000000', // TODO: country code + number, digits only
+  whatsapp: '919175863046', // same as the admin's Site settings, so orders work even when the backend is slow
   websiteWhatsapp: '917020060974', // wedding-website enquiries go to a separate number
-  phoneDisplay: '+91 00000 00000', // TODO
-  address: 'स्टुडिओचा पत्ता येथे येईल', // TODO
+  phoneDisplay: '9175863046',
+  address: 'Jakhotiya Complex, Post Office Road, Mangrulpir',
   hours: 'सोमवार ते शनिवार · सकाळी ९ ते रात्री ९', // TODO
   rating: '4.9', // TODO: real Google rating
   reviewCount: '120+', // TODO: real review count

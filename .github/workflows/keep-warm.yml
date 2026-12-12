@@ -1,0 +1,12 @@
+# Render's free plan sleeps after 15 idle minutes and then takes ~20s to answer; a ping every 10 minutes keeps it awake.
+# shortcut: GitHub runs scheduled jobs on a best-effort basis (can be late, paused after 60 days without commits); a paid Render plan never sleeps.
+name: Keep backend awake
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -o /dev/null --max-time 60 https://ishwari-graphics.onrender.com/api/site/

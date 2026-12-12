@@ -27,13 +27,14 @@ const WEBSITES = [
   ['WS-03', 'आरव ❤ काव्या · हिमालयन विंटर', 1499, 'https://adorable-bavarois-59dae5.netlify.app/', 'aarav-kavya'],
   ['WS-04', 'अजित ❤ नंदिनी', 799, 'https://ajit-nandini-wedding.netlify.app/', 'ajit-nandini'],
   ['WS-05', 'मराठी पारंपरिक · शुभमंगल सावधान', 499, 'https://marathi-traditional.netlify.app/', 'marathi-traditional'],
+  ['WS-06', 'अर्जुन ❤ मीरा', 799, 'https://lovemarriagetheme.netlify.app/', 'arjun-meera'],
 ].map(([code, title, price, link, img]) => {
   const image = `/wedding-websites/${img}.webp`
   return { id: code, kind: 'website', code, title, tag: '', price, minQty: 1, link, image, thumb: image, width: 488, height: 650 }
 })
 
 let request // one request per page load, shared by the home section and the catalogue; retried after a failure
-export const loadCards = () => (request ||= fetch(`${API_URL}/api/cards/`)
+export const loadCards = () => (request ||= fetch(`${API_URL}/api/cards/`, { signal: AbortSignal.timeout(5000) })
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
   .then((d) => [...d.cards, ...WEBSITES])
   // the hardcoded websites still show when the backend is down or asleep
