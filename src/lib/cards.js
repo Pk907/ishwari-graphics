@@ -33,12 +33,12 @@ const WEBSITES = [
   return { id: code, kind: 'website', code, title, tag: '', price, minQty: 1, link, image, thumb: image, width: 488, height: 650 }
 })
 
-// Hardcoded designs, ₹200 each: [code, title, width, height] of public/<dir>/<code>.webp (grid uses <code>-sm.webp)
-const designs = (kind, dir, rows) => rows.map(([code, title, width, height]) => ({
-  id: code, kind, code, title, tag: '', price: 200, minQty: 1, link: '',
+// Hardcoded designs, one price per kind: [code, title, width, height] of public/<dir>/<code>.webp (grid uses <code>-sm.webp)
+const designs = (kind, dir, price, rows) => rows.map(([code, title, width, height]) => ({
+  id: code, kind, code, title, tag: '', price, minQty: 1, link: '',
   image: `/${dir}/${code}.webp`, thumb: `/${dir}/${code}-sm.webp`, width, height,
 }))
-const CARDS = designs('card', 'wedding-cards', [
+const CARDS = designs('card', 'wedding-cards', 200, [
   ['WC-01', 'जांभळा मोर', 1200, 1500],
   ['WC-02', 'सस्नेह निमंत्रण · पांढरा', 1200, 1305],
   ['WC-03', 'फोटोसह · निळे आकाश', 1071, 1500],
@@ -52,8 +52,9 @@ const CARDS = designs('card', 'wedding-cards', [
   ['WC-11', 'शाही स्क्रोल', 1200, 1500],
 ])
 // sample biodata; the family's phone numbers are blurred in the image
-const BIODATA = designs('biodata', 'wedding-biodata', [
+const BIODATA = designs('biodata', 'wedding-biodata', 250, [
   ['BD-01', 'परिचय पत्र · फुलांची किनार', 1131, 1600],
+  ['BD-02', 'BIO-DATA · जांभळी कमळं', 1280, 1600],
 ])
 const HARDCODED = [...CARDS, ...BIODATA, ...WEBSITES]
 

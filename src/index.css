@@ -112,7 +112,7 @@ body::after {
 .badge span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.6rem }
 
 /* ---------- posters (placeholder artwork) ---------- */
-.p-img { padding: 0 }
+.poster.p-img { padding: 0 } /* must beat .poster's padding below, or photos shrink into the middle of the card */
 .p-img img { display: block; width: 100%; height: 100%; object-fit: cover }
 .poster { position: relative; container-type: inline-size; background: var(--bg); color: var(--fg); overflow: hidden; padding: 7cqw; display: flex; flex-direction: column; justify-content: space-between }
 .p-top, .p-bot { position: relative; z-index: 2; font-family: "Space Grotesk", sans-serif; font-size: max(9px, 3.4cqw); letter-spacing: .2em; text-transform: uppercase; font-weight: 700; line-height: 1.3 }

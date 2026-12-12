@@ -1,5 +1,4 @@
-// Placeholder content. Replace WORK with the studio's real projects (add an `img` field
-// and render it inside <Poster>) and REVIEWS with real Google reviews.
+// Site content. WORK holds the studio's real projects; REVIEWS are still placeholders to replace with real Google reviews.
 export const C = {
   ink: '#111012', paper: '#f4efe6', saf: '#ff6a00', mag: '#e6176f', lime: '#c6ff3d',
   cyan: '#22d3ee', maroon: '#4a0c22', gold: '#d9b46a', blue: '#1d2bff', green: '#2f7d32',
@@ -10,22 +9,30 @@ export const LABEL = {
   Political: 'राजकीय', Calligraphy: 'सुलेखन', Printing: 'प्रिंटिंग',
 }
 
-// v = poster variant, r = aspect ratio
+// The studio's real work, from its Google Business profile photos (public/work/gbp-<n>.webp).
+// Order matters: the hero stack shows items 0, 4, 1, 7, 2 (item 1 large in the middle); r = aspect ratio.
+const work = (n, t, cat, tag, r) => ({ t, cat, tag, r, img: `/work/gbp-${n}.webp` })
 export const WORK = [
-  { t: 'भव्य उद्घाटन', cat: 'Banners', v: 'big', r: '3/4', bg: C.saf, fg: C.ink, ac: C.ink, main: 'Open', deva: 'शुभारंभ', tag: 'Flex · 10×3 ft' },
-  { t: 'शुभ विवाह', cat: 'Wedding', v: 'frame', r: '5/7', bg: C.maroon, fg: C.gold, ac: C.gold, main: 'शुभ विवाह', deva: '', tag: 'Wedding card' },
-  { t: 'गणेशोत्सव', cat: 'Social', v: 'circle', r: '1/1', bg: C.ink, fg: C.paper, ac: C.saf, main: 'Ganesh\nUtsav', deva: 'गणपती बाप्पा मोरया', tag: 'Festival post' },
-  { t: 'श्री ट्रेडर्स', cat: 'Logos', v: 'mark', r: '1/1', bg: C.paper, fg: C.ink, ac: C.mag, main: 'Shree\nTraders', deva: '', tag: 'Logo design' },
-  { t: 'परिवर्तनासाठी मतदान', cat: 'Political', v: 'stripe', r: '2/3', bg: C.blue, fg: C.paper, ac: C.lime, main: 'Vote\nfor\nchange', deva: 'परिवर्तन', tag: 'Campaign poster' },
-  { t: 'पाताळेश्वर कावड', cat: 'Banners', v: 'dots', r: '4/5', bg: C.mag, fg: C.ink, ac: C.ink, main: 'Kavad\nYatra', deva: 'श्री पाताळेश्वर', tag: 'Event banner' },
-  { t: 'सुलेखन मालिका', cat: 'Calligraphy', v: 'frame', r: '3/4', bg: C.paper, fg: C.ink, ac: C.saf, main: 'अक्षर', deva: '', tag: 'Hand lettering' },
-  { t: 'दिवाळी ऑफर', cat: 'Social', v: 'big', r: '4/5', bg: C.lime, fg: C.ink, ac: C.mag, main: '50%', deva: 'दिवाळी ऑफर', tag: 'Ad creative' },
-  { t: 'दिनदर्शिका २०२७', cat: 'Printing', v: 'dots', r: '2/3', bg: C.cyan, fg: C.ink, ac: C.ink, main: '2027', deva: 'दिनदर्शिका', tag: 'Wall calendar' },
-  { t: 'स्वागत समारंभ', cat: 'Wedding', v: 'frame', r: '4/5', bg: '#0f2a24', fg: C.gold, ac: C.gold, main: 'स्वागत', deva: '', tag: 'Reception invite' },
-  { t: 'महादेव मंडळ', cat: 'Logos', v: 'mark', r: '1/1', bg: C.ink, fg: C.paper, ac: C.saf, main: 'Mahadev', deva: '', tag: 'Mandal identity' },
-  { t: 'जाहीर सभा', cat: 'Political', v: 'circle', r: '3/4', bg: C.saf, fg: C.ink, ac: C.mag, main: 'Jahir\nSabha', deva: 'जाहीर सभा', tag: 'Rally banner' },
-  { t: 'फ्रेश बेकरी', cat: 'Printing', v: 'stripe', r: '1/1', bg: C.paper, fg: C.maroon, ac: C.saf, main: 'Fresh\nDaily', deva: '', tag: 'Menu & flyer' },
-  { t: 'श्री गणेशाय नमः', cat: 'Calligraphy', v: 'circle', r: '4/5', bg: C.ink, fg: C.paper, ac: C.mag, main: '', deva: 'श्री गणेशाय नमः', tag: 'Calligraphy' },
+  work(37, 'कालभैरव कावड मंडळ', 'Calligraphy', 'मंडळ नाव सुलेखन', '3/4'),
+  work(59, 'गुढी पाडवा शुभेच्छा', 'Social', 'सण पोस्ट', '4/5'),
+  work(111, 'ईश्वरी', 'Calligraphy', 'सुलेखन लोगो', '1/1'),
+  work(45, 'डॉ. बाबासाहेब आंबेडकर जयंती', 'Banners', 'फ्लेक्स · 8×15 फूट', '5/4'),
+  work(57, 'राजेशभाऊ मानकर', 'Political', 'प्रचार पोस्टर', '5/6'),
+  work(7, 'शिव परिवार कटआउट', 'Banners', 'स्टँडी कटआउट', '3/4'),
+  work(9, 'जय गजानन', 'Logos', 'लोगो आणि व्हिजिटिंग कार्ड', '3/2'),
+  work(72, 'लग्न स्वागत स्टँडी', 'Wedding', 'फोटो स्टँडी', '3/4'),
+  work(102, 'अमोल ❤ नियांती', 'Wedding', 'प्रिंटेड लग्नपत्रिका', '3/4'),
+  work(53, 'विठ्ठल डायरी', 'Printing', 'डायरी प्रिंटिंग', '4/5'),
+  work(114, 'आंबेडकर जयंती बॅनर', 'Political', 'मित्र मंडळ बॅनर', '15/8'),
+  work(119, 'शुभ दिपावली', 'Social', 'सण पोस्ट', '4/5'),
+  work(66, 'PM सोलर एनर्जी', 'Printing', 'फ्लायर डिझाइन', '4/5'),
+  work(16, 'ठाकरे परिवार स्वागत फलक', 'Banners', 'स्वागत फलक', '3/4'),
+  work(13, 'बॅजेस', 'Printing', 'बॅज प्रिंटिंग', '3/4'),
+  work(109, 'आईचा आगमन सोहळा', 'Social', 'मंडळ पोस्टर', '1/1'),
+  work(115, 'निखील नेमप्लेट', 'Logos', 'नेमप्लेट आणि साइन बोर्ड', '3/4'),
+  work(86, 'लग्नपत्रिका प्रिंटिंग', 'Wedding', 'प्रिंटेड लग्नपत्रिका', '3/4'),
+  work(36, 'श्रीराम नवमी', 'Social', 'सण पोस्ट', '5/3'),
+  work(30, 'आयडी कार्ड व लॅनयार्ड', 'Printing', 'आयडी कार्ड प्रिंटिंग', '3/4'),
 ]
 
 export const SERVICES = [

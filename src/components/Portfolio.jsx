@@ -71,7 +71,7 @@ export default function Portfolio() {
   return (
     <section className="work" id="work">
       <SecHead title={['निवडक', 'काम']} sup={String(WORK.length).padStart(2, '0')}>
-        <p>हे नमुना डिझाइन आहेत. अंतिम वेबसाइटवर स्टुडिओचे खरे काम दिसेल.</p>
+        <p>बॅनर, लग्नपत्रिका, सण पोस्ट, लोगो आणि प्रिंटिंग: मंगरूळपीर मधील आमच्या स्टुडिओतून.</p>
       </SecHead>
       <div className="filters" role="group" aria-label="कामाचा प्रकार निवडा">
         {CATS.map((c) => (

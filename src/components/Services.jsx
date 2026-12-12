@@ -45,7 +45,8 @@ const DEMOS = {
   phone: () => (
     <div className="demo d-phone" aria-hidden="true">
       <div className="phone"><div className="feed">
-        {[2, 7, 3, 13, 2, 7, 3, 13].map((i, n) => <Poster key={n} p={WORK[i % WORK.length]} ratio="1/1" />)}
+        {/* the festival / social posts in WORK */}
+        {[1, 11, 15, 18, 1, 11, 15, 18].map((i, n) => <Poster key={n} p={WORK[i % WORK.length]} ratio="1/1" />)}
       </div></div>
     </div>
   ),
