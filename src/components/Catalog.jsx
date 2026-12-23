@@ -145,7 +145,7 @@ export default function Catalog() {
                           <div className="cat-info">
                             <b>{c.code}</b>{c.title && <span>{c.title}</span>}
                             {c.tag && <small>{c.tag}</small>}
-                            <span className="cat-price">{rs(c.price)} <small>/ {kindOf(c.kind)[2]}{c.minQty > 1 && ` · किमान ${c.minQty}`}</small></span>
+                            {c.price != null && <span className="cat-price">{rs(c.price)} <small>/ {kindOf(c.kind)[2]}{c.minQty > 1 && ` · किमान ${c.minQty}`}</small></span>}
                             {c.link && <a className="cat-live" href={c.link} target="_blank" rel="noopener">वेबसाइट पहा ↗</a>}
                           </div>
                           {c.kind === 'website'
@@ -173,7 +173,7 @@ export default function Catalog() {
         <div className="cat-zoom" onMouseDown={(e) => e.target === e.currentTarget && setZoom(null)}>
           <img src={zoom.image} alt={zoom.title || zoom.code} width={zoom.width} height={zoom.height} />
           <div className="cat-zoom-bar">
-            <span><b>{zoom.code}</b> · {rs(zoom.price)} / {kindOf(zoom.kind)[2]}</span>
+            <span><b>{zoom.code}</b>{zoom.price != null && ` · ${rs(zoom.price)} / ${kindOf(zoom.kind)[2]}`}</span>
             {zoom.link && <a className="btn btn-ghost cat-live" href={zoom.link} target="_blank" rel="noopener">वेबसाइट पहा ↗</a>}
             {zoom.kind === 'website'
               ? <button className="btn btn-main" onClick={() => enquire(zoom)}>चौकशी करा</button>

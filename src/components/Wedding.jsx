@@ -32,7 +32,7 @@ export default function Wedding() {
                       <img src={c.thumb} alt={c.title || c.code} width={c.width} height={c.height} loading="lazy" decoding="async" />
                     </button>
                     <b>{c.code}</b>{c.title && <span>{c.title}</span>}
-                    <span className="cat-price">{rs(c.price)} <small>/ {unit}</small></span>
+                    {c.price != null && <span className="cat-price">{rs(c.price)} <small>/ {unit}</small></span>}
                     {c.link && <a className="cat-live" href={c.link} target="_blank" rel="noopener">वेबसाइट पहा ↗</a>}
                     <button className="btn btn-ghost wed-ask" onClick={() => enquire(c)}>WhatsApp वर चौकशी करा</button>
                   </li>

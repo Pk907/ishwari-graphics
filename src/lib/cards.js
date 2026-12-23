@@ -9,7 +9,7 @@ export const rs = (n) => `₹${n.toLocaleString('en-IN', { maximumFractionDigits
 
 // WhatsApp enquiry about one design: websites go to the website number, cards and biodata to the main number
 export const enquire = (c) => window.open(waLink(
-  `नमस्कार, मला ${kindOf(c.kind)[1]} ${c.code}${c.title ? ` (${c.title})` : ''} हवी आहे (${rs(c.price)}). माहिती द्याल का?\n${c.link || new URL(c.image, location.href).href}`,
+  `नमस्कार, मला ${kindOf(c.kind)[1]} ${c.code}${c.title ? ` (${c.title})` : ''} हवी आहे${c.price != null ? ` (${rs(c.price)})` : ''}. माहिती द्याल का?\n${c.link || new URL(c.image, location.href).href}`,
   c.kind === 'website' ? SITE.websiteWhatsapp || SITE.whatsapp : SITE.whatsapp), '_blank', 'noopener')
 
 // Opened with buttons, not <a href="#/cards">: Lenis treats '#…' links as scroll targets and "#/cards" isn't a valid selector.
@@ -21,16 +21,18 @@ export function closeCatalog() {
 }
 
 // shortcut: wedding websites and cards are hardcoded (images in public/); add new ones here, or in the admin once uploads work
+// websites show no price (price: null); customers ask for it on WhatsApp
 const WEBSITES = [
-  ['WS-01', 'प्रतीक ❤ धनश्री', 799, 'https://pratik-dhanashri.netlify.app/', 'pratik-dhanashri'],
-  ['WS-02', 'शुभ आरंभ', 999, 'https://beamish-sprinkles-7ff6a9.netlify.app/', 'shubh-aarambh'],
-  ['WS-03', 'आरव ❤ काव्या · हिमालयन विंटर', 1499, 'https://adorable-bavarois-59dae5.netlify.app/', 'aarav-kavya'],
-  ['WS-04', 'अजित ❤ नंदिनी', 799, 'https://ajit-nandini-wedding.netlify.app/', 'ajit-nandini'],
-  ['WS-05', 'मराठी पारंपरिक · शुभमंगल सावधान', 499, 'https://marathi-traditional.netlify.app/', 'marathi-traditional'],
-  ['WS-06', 'अर्जुन ❤ मीरा', 799, 'https://lovemarriagetheme.netlify.app/', 'arjun-meera'],
-].map(([code, title, price, link, img]) => {
+  ['WS-01', 'प्रतीक ❤ धनश्री', 'https://pratik-dhanashri.netlify.app/', 'pratik-dhanashri'],
+  ['WS-02', 'शुभ आरंभ', 'https://beamish-sprinkles-7ff6a9.netlify.app/', 'shubh-aarambh'],
+  ['WS-03', 'आरव ❤ काव्या · हिमालयन विंटर', 'https://adorable-bavarois-59dae5.netlify.app/', 'aarav-kavya'],
+  ['WS-04', 'अजित ❤ नंदिनी', 'https://ajit-nandini-wedding.netlify.app/', 'ajit-nandini'],
+  ['WS-05', 'मराठी पारंपरिक · शुभमंगल सावधान', 'https://marathi-traditional.netlify.app/', 'marathi-traditional'],
+  ['WS-06', 'अर्जुन ❤ मीरा', 'https://lovemarriagetheme.netlify.app/', 'arjun-meera'],
+  ['WS-07', 'मीरा ❤ आरव · रॉयल पीकॉक', 'https://royalpeacock.netlify.app/', 'royal-peacock'],
+].map(([code, title, link, img]) => {
   const image = `/wedding-websites/${img}.webp`
-  return { id: code, kind: 'website', code, title, tag: '', price, minQty: 1, link, image, thumb: image, width: 488, height: 650 }
+  return { id: code, kind: 'website', code, title, tag: '', price: null, minQty: 1, link, image, thumb: image, width: 488, height: 650 }
 })
 
 // Hardcoded designs, one price per kind: [code, title, width, height] of public/<dir>/<code>.webp (grid uses <code>-sm.webp)
